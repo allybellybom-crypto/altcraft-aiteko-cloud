@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101c2c">
+<meta name="description" content="Практики работы с действующей B2B-клиентской базой в облачном бизнесе: международные кейсы, сценарии cross-sell и план пилота.">
+<title>Данные о клиентах, которые можно использовать | Практики для облачного бизнеса</title>
+<style>
+:root{--ink:#172538;--muted:#617187;--navy:#101c2c;--blue:#2868d7;--cyan:#59c3d6;--pale:#edf4fb;--line:#dce5ee;--paper:#fbfcfe;--white:#fff;--green:#247b69;--gold:#a96c19;--shadow:0 18px 50px rgba(20,40,65,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#174ca7}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(16,28,44,.96);backdrop-filter:blur(12px);color:white;border-bottom:1px solid rgba(255,255,255,.1)}
+.topinner{max-width:1180px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#b9c9dc;font-weight:700}
+.nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.nav a{font-size:12px;color:#d9e5f2;text-decoration:none}.nav a:hover{color:white}
+.print{border:1px solid #53677f;background:transparent;color:#fff;border-radius:999px;padding:8px 13px;font-size:12px;cursor:pointer}
+.hero{background:radial-gradient(ellipse at 82% 18%,rgba(55,125,200,.32),transparent 35%),linear-gradient(125deg,#101c2c 0%,#172d47 62%,#1d4560 100%);color:white;padding:84px 24px 76px;overflow:hidden}
+.hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.25fr .75fr;gap:54px;align-items:center}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8fd7e5;font-weight:700}
+h1{font-size:clamp(38px,5vw,66px);line-height:1.05;letter-spacing:-.045em;margin:20px 0 22px;max-width:800px}
+.hero p{font-size:18px;line-height:1.65;color:#d0dceb;max-width:690px;margin:0}
+.hero-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:32px;color:#aabbd0;font-size:12px}
+.hero-art{position:relative;min-height:320px;border:1px solid rgba(255,255,255,.17);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));padding:24px;display:flex;align-items:center;justify-content:center}
+.hero-art svg{width:100%;max-width:420px;height:auto}
+main{max-width:1180px;margin:auto;padding:0 24px 90px}
+.intro{margin:-28px auto 60px;position:relative;background:white;border:1px solid var(--line);border-radius:18px;padding:25px 30px;box-shadow:var(--shadow);max-width:1080px}
+.intro strong{color:var(--navy)}.intro p{margin:0;color:#43546a}
+section{padding:42px 0;border-bottom:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:70px 1fr;gap:18px;align-items:start;margin-bottom:26px}
+.num{font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--blue);padding-top:8px}
+h2{font-size:clamp(28px,3vw,40px);line-height:1.15;letter-spacing:-.035em;margin:0 0 12px;color:var(--navy)}
+.lead{font-size:18px;color:#52647a;max-width:850px;margin:0}
+h3{font-size:20px;line-height:1.25;color:var(--navy);margin:0 0 10px}
+h4{font-size:15px;color:var(--navy);margin:0 0 6px}
+p{margin:0 0 14px}ul,ol{padding-left:22px;margin:10px 0 16px}li{margin:5px 0}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px}
+.span4{grid-column:span 4}.span6{grid-column:span 6}.span8{grid-column:span 8}.span12{grid-column:span 12}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:#edf4ff;color:#2459a7;padding:5px 10px;font-size:11px;font-weight:750;letter-spacing:.04em;text-transform:uppercase}
+.tag.green{background:#e8f5f0;color:#216b5c}.tag.gold{background:#fff3df;color:#8d5c15}
+.small{font-size:13px;color:var(--muted)}.muted{color:var(--muted)}
+.callout{border-left:3px solid var(--cyan);background:#f0f7fa;padding:17px 20px;border-radius:0 12px 12px 0;margin:20px 0}
+.callout p:last-child{margin-bottom:0}
+.fact{display:flex;gap:14px;align-items:flex-start}.fact .dot{width:9px;height:9px;border-radius:50%;background:var(--blue);margin-top:9px;flex:none}
+.quote{font-size:18px;line-height:1.5;color:#243b54;font-weight:600}
+.case{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:16px 0}
+.case-top{padding:23px 25px 18px;display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
+.case-body{padding:0 25px 23px;display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.case-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#75869b;font-weight:800;margin-bottom:7px}
+.source{font-size:12px;color:#63748a;margin-top:12px}
+.source a{font-weight:650}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pill{background:#f0f3f7;border-radius:8px;padding:6px 10px;font-size:12px;color:#43546a}
+.matrix{width:100%;border-collapse:collapse;font-size:14px;background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.matrix th,.matrix td{text-align:left;vertical-align:top;padding:14px 15px;border-bottom:1px solid var(--line)}
+.matrix th{background:#f0f5fa;color:#334a62;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.matrix tr:last-child td{border-bottom:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.step{position:relative;background:white;border:1px solid var(--line);border-radius:14px;padding:18px}
+.step b{display:block;color:var(--blue);font-size:12px;margin-bottom:8px}
+.step:not(:last-child):after{content:"";position:absolute;right:-11px;top:50%;width:11px;height:1px;background:#9bb2cb}
+.metric-band{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.metric-box{background:var(--navy);color:white;border-radius:14px;padding:20px}
+.metric-box strong{display:block;font-size:30px;line-height:1.1;color:#83d6e5;letter-spacing:-.04em}
+.metric-box span{font-size:12px;color:#c0cede}
+.note{font-size:12px;color:#708198}
+details{border:1px solid var(--line);border-radius:12px;background:white;padding:14px 17px;margin:9px 0}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}details p{margin:12px 0 0}
+.source-list li{margin:12px 0}.source-list a{font-weight:700}
+.footer{padding:35px 0;color:#7a8a9d;font-size:12px}
+.backtop{position:fixed;right:20px;bottom:20px;background:#13243a;color:white;text-decoration:none;padding:11px 15px;border-radius:999px;font-size:12px;box-shadow:var(--shadow)}
+@media(max-width:560px){.hero{padding:60px 20px}.hero p{font-size:16px}main{padding:0 18px 60px}.section-head{grid-template-columns:36px 1fr;gap:10px}.intro{padding:20px;margin-left:0;margin-right:0}.steps,.metric-band{grid-template-columns:1fr}.step:after{display:none}.case-top{display:block}.matrix{font-size:12px}.matrix th,.matrix td{padding:10px 9px}}
+@media print{.topbar,.backtop,.print{display:none!important}.hero{padding:35px 0;background:#13243a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.hero-inner{grid-template-columns:1fr}.hero-art{display:none}main{max-width:none;padding:0 10px}.intro{box-shadow:none;margin:20px 0}.card,.case,details{break-inside:avoid;box-shadow:none}section{break-inside:auto;padding:25px 0}.case{break-inside:avoid}a{color:#1b4c91}.case-top,.metric-box{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* Editorial refinement: stronger hierarchy, calmer surfaces, and useful navigation */
+:root{--ink:#17263a;--muted:#66768b;--navy:#0d1b2b;--blue:#245fbd;--cyan:#67c9d7;--line:#dce4ec;--paper:#f5f7fa;--shadow:0 16px 42px rgba(16,35,58,.08)}
+body{font-size:16px;line-height:1.72;letter-spacing:-.006em}
+.topbar{border-bottom:1px solid rgba(255,255,255,.12)}
+.topinner{max-width:1320px;padding:12px 24px;gap:12px}
+.brand{color:#f3f7fc;text-decoration:none;letter-spacing:.14em}.brand span{color:#8da2ba;font-weight:500}
+.nav{gap:3px;flex-wrap:nowrap;min-width:0;justify-content:center}.nav a{padding:9px 9px;border-radius:8px;color:#c5d2e0;transition:background .2s,color .2s}.nav a:hover,.nav a.active{background:rgba(255,255,255,.1);color:white}
+.print{display:inline-flex;align-items:center;justify-content:center;line-height:1;min-height:34px;white-space:nowrap;transition:background .2s,border .2s}.print:hover{background:#263b55;border-color:#7890aa}
+.hero{padding:92px 30px 84px;background-color:#0d1b2b;background-image:radial-gradient(ellipse at 86% 20%,rgba(70,143,206,.24),transparent 33%),radial-gradient(ellipse at 4% 100%,rgba(35,90,145,.2),transparent 40%),linear-gradient(125deg,#0d1b2b 0%,#152b43 62%,#1b3c55 100%)}
+.hero-inner{max-width:1320px;grid-template-columns:1.3fr .7fr;gap:68px}
+.kicker{font-size:11px;letter-spacing:.19em}.kicker span{color:#66819e;padding:0 5px}
+h1{font-size:clamp(42px,5.1vw,72px);line-height:1.01;letter-spacing:-.055em;max-width:850px;margin:24px 0 25px}
+.hero p{font-size:19px;max-width:720px;color:#c4d2e1}
+.hero-art{min-height:300px;border-color:rgba(173,211,239,.2);background:linear-gradient(145deg,rgba(122,175,213,.12),rgba(255,255,255,.025));box-shadow:inset 0 1px rgba(255,255,255,.06)}
+.hero-meta{gap:13px;font-size:11px;letter-spacing:.035em}
+main{max-width:1220px;padding:0 30px 100px}
+.intro{max-width:1080px;margin:-30px auto 68px;padding:26px 32px;border-radius:14px;box-shadow:0 14px 40px rgba(16,35,58,.07)}
+.intro p{font-size:17px;line-height:1.65}.eyebrow{display:block;color:#52708f;font-size:10px;font-weight:800;letter-spacing:.15em;margin-bottom:8px}
+section{padding:54px 0;border-bottom:1px solid #dfe6ed}
+.section-head{grid-template-columns:56px 1fr;gap:22px;margin-bottom:32px}
+.num{font-size:11px;letter-spacing:.13em;color:#3e78bd;padding-top:9px}
+h2{font-size:clamp(30px,3.2vw,43px);line-height:1.1;letter-spacing:-.045em;margin-bottom:14px}
+.lead{font-size:17px;line-height:1.65;color:#5d6e82;max-width:880px}
+h3{font-size:21px;letter-spacing:-.025em;line-height:1.24}
+.card{border-radius:13px;padding:24px 25px;box-shadow:0 2px 8px rgba(20,40,65,.025);transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);border-color:#c5d3e2;box-shadow:0 10px 24px rgba(20,40,65,.055)}
+.tag{font-size:10px;letter-spacing:.08em;padding:5px 9px}
+.callout{background:#edf5f8;border-left-width:3px;padding:18px 22px}
+.meeting-note{margin:20px 0 24px;padding:25px 26px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 20px rgba(20,40,65,.035)}
+.meeting-note-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px;flex-wrap:wrap}.meeting-note-head .tag{white-space:nowrap}
+.meeting-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.meeting-grid>div{border-left:2px solid #c9d9e8;padding-left:15px}
+.meeting-grid h4{font-size:14px;margin-bottom:8px}.meeting-grid p{font-size:14px;line-height:1.65;margin:0;color:#52647a}
+.meeting-foot{border-top:1px solid #e8edf2;padding-top:14px;margin:20px 0 0}
+.case{border-radius:14px;box-shadow:0 5px 20px rgba(20,40,65,.035);margin:18px 0}
+.case-top{padding:25px 27px 19px}.case-body{padding:0 27px 26px;gap:32px}
+.case-top h3{max-width:760px;font-size:22px}.case-label{font-size:10px;letter-spacing:.14em;color:#6b7f95}
+.matrix-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px;background:#fff}
+.matrix{border:0;border-radius:0;min-width:680px}.matrix th{font-size:10px;letter-spacing:.1em}.matrix td{line-height:1.55}
+.steps{gap:12px}.step{border-radius:12px;padding:19px 18px}.step b{font-size:10px;letter-spacing:.11em}.step h4{font-size:15px}
+.metric-box{border-radius:12px;padding:22px;background:linear-gradient(145deg,#10233a,#193650)}
+.metric-box strong{font-size:27px}.metric-box span{display:block;line-height:1.45;margin-top:8px}
+details{border-radius:10px;padding:16px 18px}summary{font-size:14px}
+.source-list{padding-left:24px}.source-list li{padding-left:5px;margin:15px 0;line-height:1.55}
+.footer{max-width:900px;line-height:1.6}
+.backtop{background:#173451;border:1px solid rgba(255,255,255,.12);padding:10px 14px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #65b9db;outline-offset:3px}
+html{scroll-padding-top:82px}
+.brandbar{display:flex;align-items:center;gap:18px;margin:0 0 26px;min-width:0}
+.brandbar-item{display:block;flex:none}
+.brandbar-item svg{display:block;height:19px;width:auto}
+.brandbar-item img.logo-it{display:block;height:26px;width:auto}
+.brandbar-item:last-child svg{height:25px}
+.brandbar-sep{width:1px;height:20px;background:rgba(255,255,255,.22);flex:none}
+@media(max-width:760px){.brandbar{gap:13px;margin-bottom:20px}.brandbar-item svg{height:17px}.brandbar-item img.logo-it{height:22px}.brandbar-sep{height:18px}}
+@media(max-width:480px){.brandbar-item svg{height:15px}.brandbar-item img.logo-it{height:19px}}
+@media(max-width:980px){.topinner{padding:10px 18px}.nav{overflow-x:auto;white-space:nowrap;scrollbar-width:none;flex:1;flex-wrap:nowrap;justify-content:flex-start}.nav::-webkit-scrollbar{display:none}.nav a{font-size:11px;padding:8px}.hero-inner{gap:35px}.meeting-grid{grid-template-columns:1fr 1fr}.meeting-grid>div:last-child{grid-column:span 2}}
+@media(max-width:480px){.hero h1{font-size:40px}.hero-meta{gap:8px}.hero-meta span:nth-child(2),.hero-meta span:nth-child(4){display:none}.meeting-note{padding:20px}.case-top,.case-body{padding-left:19px;padding-right:19px}.steps{grid-template-columns:1fr}.metric-band{grid-template-columns:1fr}.matrix{font-size:12px}.backtop{right:12px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+@media print{.topbar,.backtop,.print{display:none!important}.hero{padding:35px 0;background:#13243a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.hero-inner{grid-template-columns:1fr}.hero-art{display:none}main{max-width:none;padding:0 10px}.intro{box-shadow:none;margin:20px 0}.card,.case,details,.meeting-note{break-inside:avoid;box-shadow:none}section{break-inside:auto;padding:25px 0}.case{break-inside:avoid}.meeting-grid{grid-template-columns:repeat(3,1fr)}a{color:#1b4c91}.case-top,.metric-box{print-color-adjust:exact;-webkit-print-color-adjust:exact}.card:hover{transform:none}}
+
+/* Hero: карточка профиля клиента вместо абстрактной схемы */
+.hero-art{min-height:0;padding:22px}
+.profile-card{width:100%;max-width:430px;border-radius:16px;background:rgba(9,20,33,.6);border:1px solid rgba(158,199,231,.28);box-shadow:0 16px 34px rgba(4,12,22,.35),inset 0 1px rgba(255,255,255,.07);padding:18px 18px 16px;color:#dbe8f5}
+.pc-head{display:flex;align-items:center;gap:11px;padding-bottom:13px;border-bottom:1px solid rgba(158,199,231,.2)}
+.pc-avatar{width:34px;height:34px;flex:none;border-radius:10px;background:linear-gradient(145deg,#3f9fc4,#4d7fdc);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;display:flex;align-items:center;justify-content:center}
+.pc-id{min-width:0;flex:1}
+.pc-id strong{display:block;font-size:14px;line-height:1.3;color:#fff;letter-spacing:-.01em}
+.pc-id span{display:block;font-size:10.5px;color:#8fa8c0;letter-spacing:.02em}
+.pc-status{font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:#8ee6c8;border:1px solid rgba(142,230,200,.4);border-radius:999px;padding:3px 7px;white-space:nowrap}
+.pc-list{margin-top:6px}
+.pc-row{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(158,199,231,.14)}
+.pc-row:last-child{border-bottom:0}
+.pc-k{font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:#7f97ae;font-weight:700}
+.pc-v{font-size:13px;line-height:1.4;color:#e4eefa;min-width:0}
+.pc-segments{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(158,199,231,.26)}
+.pc-label{display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#7f97ae;font-weight:700;margin-bottom:7px}
+.pc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pc-chips span{font-size:11px;padding:4px 9px;border-radius:999px;background:rgba(103,201,215,.14);border:1px solid rgba(103,201,215,.34);color:#a9e4ee;white-space:nowrap}
+.author-card{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 28px;box-shadow:0 5px 20px rgba(20,40,65,.035)}
+.author-lead{font-size:16px;line-height:1.6;color:#45576d;margin:0;max-width:540px}
+.author-who{border-left:2px solid #c9d9e8;padding-left:22px}
+.author-who strong{display:block;font-size:17px;color:var(--navy);letter-spacing:-.02em}
+.author-who .role{display:block;font-size:13px;color:var(--muted);margin:2px 0 12px}
+.author-links{display:flex;flex-direction:column;gap:5px;font-size:13.5px;line-height:1.5}
+.author-links a{text-decoration:none;color:#2459a7}
+.author-links a:hover{text-decoration:underline}
+@media(max-width:760px){.author-card{grid-template-columns:1fr;gap:18px;padding:22px}.author-who{border-left:0;border-top:2px solid #c9d9e8;padding-left:0;padding-top:16px}}
+@media(max-width:760px){.profile-card{max-width:100%;padding:16px}.pc-row{grid-template-columns:84px 1fr;gap:10px}.pc-v{font-size:12.5px}}
+
+
+/* результаты кейсов */
+.case-results{flex:0 0 auto;max-width:290px;display:grid;grid-template-columns:max-content 1fr;gap:8px 11px;align-items:baseline;padding:3px 0 0 20px;border-left:1px solid #e6eef8}
+.result{display:contents}
+.result-value{font-size:15px;line-height:1.3;font-weight:700;color:#1c5cbf;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.result-caption{font-size:11.5px;line-height:1.4;color:#6b7d92}
+@media(max-width:760px){.case-body{grid-template-columns:1fr}.case-results{max-width:none;margin-top:15px;padding:12px 0 0;border-left:0;border-top:1px solid #e6eef8;display:flex;flex-wrap:wrap;gap:8px 20px}.result{display:flex;align-items:baseline;gap:8px;min-width:0}.result-value{font-size:14px}}
+@media print{.case-results{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topinner">
+  <a class="brand" href="#top" aria-label="К началу материала">РАЗВИТИЕ КЛИЕНТСКОЙ БАЗЫ <span> / CLOUD BUSINESS</span></a>
+  <nav class="nav" aria-label="Навигация по материалу"><a href="#context">Контекст</a><a href="#cases">Кейсы</a><a href="#scenarios">Сценарии</a><a href="#data">Данные</a><a href="#start">Пилот</a></nav>
+  <button class="print" onclick="window.print()">PDF / Печать ↗</button>
+</div></div>
+
+<header class="hero" id="top"><div class="hero-inner">
+  <div>
+    <div class="brandbar" aria-label="Altcraft и Айтеко.Cloud"><span class="brandbar-item" aria-label="Altcraft"><svg width="89" height="20" viewBox="0 0 89 20" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Altcraft" focusable="false"><g clip-path="url(#clip0_6436_11484)"><path d="M83.3472 8.93137C82.6244 8.93137 81.9414 8.36524 81.9414 7.52953V2.66351L85.2751 0.574219V6.03333H88.595L86.8013 8.94487L83.3472 8.93137Z" fill="white"></path><path d="M76.1762 19.1774C76.1762 19.1774 76.1897 13.0713 76.1762 8.93316H79.4962V6.02161H76.1762C76.1762 6.02161 76.1628 4.94327 76.1762 4.75456C76.1897 4.56586 76.2966 4.20191 76.5645 3.90538C76.8589 3.6223 77.2072 3.47403 77.4211 3.47403L79.5096 3.48751V0.5625H76.5645C76.2433 0.5625 75.092 0.670334 74.1146 1.60041C73.1373 2.53048 72.8697 3.54143 72.8429 4.29626C72.8429 4.44453 72.8563 6.03508 72.8563 6.03508H70.7812V8.91966H72.8429V19.1639L76.1762 19.1774Z" fill="white"></path><path d="M16.9648 19.2026H20.3117V0.574219H16.9648V19.2026Z" fill="white"></path><path d="M48.7084 19.2038H45.375V6.03454H48.7218V7.66554C48.8559 7.2207 49.2975 6.60067 49.8329 6.15583C50.2882 5.77842 50.77 5.58971 51.0379 5.56277C51.3058 5.5358 53.0325 5.56277 53.3808 5.56277C53.3939 6.5872 53.3674 7.46336 53.3808 8.48775C53.0593 8.48775 52.497 8.48775 52.0018 8.48775C50.4086 8.50126 48.8559 9.87613 48.7218 11.5745V19.2308L48.7084 19.2038Z" fill="white"></path><path d="M87.3501 19.2044C86.8546 19.2044 86.065 19.2179 85.7301 19.2044C85.0072 19.164 83.8961 18.8405 83.2 18.1396C82.5037 17.4521 82.0621 16.7242 81.9414 15.3359V9.86328H85.2751V14.4867C85.2617 15.2415 85.3821 15.565 85.6768 15.8481C85.9577 16.1311 86.3192 16.2659 86.5736 16.2794H88.6085V19.2044C88.6085 19.2044 87.9392 19.2044 87.3501 19.2044Z" fill="white"></path><path d="M37.8267 19.5831C33.9844 19.5831 30.8652 16.4694 30.8652 12.6143C30.8652 8.75923 33.9844 5.57812 37.8267 5.57812C39.433 5.57812 41.7626 6.22514 43.2753 8.23355L41.0129 10.0533C40.2364 9.05576 39.0314 8.48964 37.8267 8.48964C35.6045 8.48964 33.7836 10.2959 33.7836 12.6143C33.7836 14.7575 35.6045 16.6311 37.8267 16.6311C39.0582 16.6311 40.2766 16.0111 40.9995 15.081C41.7626 15.6606 42.6326 16.3211 43.3156 16.8603C41.8695 18.6665 39.8347 19.5831 37.8267 19.5831Z" fill="white"></path><path d="M28.1585 19.2023C27.6632 19.2023 26.8733 19.2157 26.5386 19.2023C25.8157 19.1618 24.7046 18.8383 24.0084 18.1374C23.3123 17.4365 22.8705 16.7221 22.75 15.3337V9.84766H26.0835V14.4711C26.07 15.2259 26.1905 15.5494 26.4851 15.8325C26.7662 16.1155 27.1277 16.2503 27.382 16.2638H29.4169V19.1888C29.4169 19.1888 28.7342 19.2023 28.1585 19.2023Z" fill="white"></path><path d="M61.3061 19.5309C57.089 19.4905 54.3447 15.905 54.3447 12.6026C54.2777 8.53183 57.6915 5.56641 61.2927 5.56641C62.8592 5.56641 63.8231 5.97076 64.9074 6.57733V6.03818H68.2408V19.2074H64.9074V18.52C64.2513 18.8839 63.167 19.5579 61.3061 19.5309ZM61.3061 8.47792C59.3381 8.46445 57.1963 10.1359 57.263 12.6026C57.3166 15.0693 59.4051 16.5925 61.3061 16.579C63.2072 16.5655 64.3183 15.4602 64.9074 14.3684V10.675C64.2513 9.52932 63.2742 8.49139 61.3061 8.47792Z" fill="white"></path><path d="M7.62257 19.5309C3.40554 19.4905 0.661125 15.905 0.661125 12.6026C0.594188 8.53183 4.00797 5.56641 7.60919 5.56641C9.17548 5.56641 10.1394 5.97076 11.2238 6.57733V6.03818H14.5572V19.2074H11.2238V18.52C10.5678 18.8839 9.48341 19.5579 7.62257 19.5309ZM7.62257 8.47792C5.6546 8.46445 3.51263 10.1359 3.57957 12.6026C3.63312 15.0693 5.72156 16.5925 7.62257 16.579C9.52357 16.5655 10.6347 15.4602 11.2238 14.3684V10.675C10.5678 9.52932 9.5905 8.49139 7.62257 8.47792Z" fill="white"></path><path d="M24.1557 8.95872C23.4327 8.95872 22.75 8.39259 22.75 7.55687V2.69085L26.0835 0.601562V6.06067H29.4035L27.6096 8.97222L24.1557 8.95872Z" fill="white"></path></g><defs><clipPath id="clip0_6436_11484"><rect width="87.9869" height="19.1014" fill="white" transform="translate(0.660156 0.5625)"></rect></clipPath></defs></svg></span><span class="brandbar-sep" aria-hidden="true"></span><span class="brandbar-item" aria-label="Айтеко.Cloud"><img class="logo-it" alt="Айтеко.Cloud" src="data:image/png;base64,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"></span></div>
+    <h1>Данные о клиентах, которые можно использовать</h1>
+    <p>Международные практики, примеры из облачного бизнеса и идеи для развития отношений с действующими клиентами.</p>
+    <div class="hero-meta"><span>Подготовлено для Айтеко.Cloud</span><span>•</span><span>12 минут чтения</span><span>•</span><span>3 декабря 2026</span></div>
+  </div>
+  <div class="hero-art" aria-label="Профиль клиента: поля карточки и сегменты">
+    <div class="profile-card">
+      <div class="pc-head">
+        <div class="pc-id"><strong>Профиль клиента</strong><span>поля карточки и сегменты</span></div>
+        <span class="pc-status">B2B</span>
+      </div>
+      <div class="pc-list">
+        <div class="pc-row"><span class="pc-k">ФИО</span><span class="pc-v">Соколова Анна</span></div>
+        <div class="pc-row"><span class="pc-k">Компания</span><span class="pc-v">«Вектор», логистика, 240 чел.</span></div>
+        <div class="pc-row"><span class="pc-k">Должность</span><span class="pc-v">ИТ-директор</span></div>
+        <div class="pc-row"><span class="pc-k">Продукты</span><span class="pc-v">IaaS, 12 ВМ</span></div>
+        <div class="pc-row"><span class="pc-k">Потребление</span><span class="pc-v">рост 38% за квартал</span></div>
+        <div class="pc-row"><span class="pc-k">Продление</span><span class="pc-v">через 47 дней</span></div>
+      </div>
+      <div class="pc-segments">
+        <span class="pc-label">Сегменты</span>
+        <div class="pc-chips"><span>Рост потребления</span><span>Нет резервного копирования</span><span>Продление Q1</span></div>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<div class="intro">
+  <p><span class="eyebrow">КЛЮЧЕВОЙ ТЕЗИС</span><strong>Развитие существующей клиентской базы начинается с понимания задач клиента, подключённых услуг и новых потребностей. Эти сведения помогают выбрать подходящий момент для разговора и предложить следующий полезный сервис.</strong> Для облачного провайдера он начинается с понимания того, какие задачи решает клиент, что уже использует, где возникает новая потребность и какой следующий полезный шаг стоит обсудить с ним.</p>
+</div>
+
+<section id="context">
+  <div class="section-head"><div class="num">01 /</div><div><h2>Отправная точка: особенности B2B-облачного бизнеса</h2><p class="lead">Клиентская инфраструктура, нагрузка и требования со временем меняются. Вместе с ними появляются новые задачи и возможности для провайдера.</p></div></div>
+  <div class="grid">
+    <div class="card span4"><span class="tag">Длинный цикл</span><h3 style="margin-top:13px">Потребность возникает неравномерно</h3><p>Если инфраструктура работает стабильно, компания редко меняет провайдера. Интерес к новым решениям обычно возникает при масштабировании, росте нагрузки, инцидентах, новых требованиях безопасности или смене архитектуры.</p></div>
+    <div class="card span4"><span class="tag">Несколько продуктов</span><h3 style="margin-top:13px">Потенциал не виден из одной услуги</h3><p>Помимо виртуальных машин клиенту могут потребоваться резервное копирование, защита, управляемые сервисы, миграция, поддержка или консультация по архитектуре.</p></div>
+    <div class="card span4"><span class="tag">Несколько ролей</span><h3 style="margin-top:13px">Несколько ролей в компании</h3><p>На решение могут влиять технические специалисты, руководитель IT, закупки и финансовая служба. Поэтому полезно учитывать структуру компании и роли участников закупки.</p></div>
+  </div>
+  <div class="meeting-note">
+    <div class="meeting-note-head"><h3 style="margin:0">Что обсудили</h3><span class="tag gold">Вводная встреча · 03.12.2026</span></div>
+    <div class="meeting-grid">
+      <div><h4>Привлечение клиентов</h4><p>Основной фокус сейчас на развитии сайта и SEO. Контекстная реклама требует больших бюджетов, а мероприятия уже не дают прежней отдачи.</p></div>
+      <div><h4>Работа с текущими клиентами</h4><p>Обсудили, как лучше использовать клиентскую базу: выделять группы, которым могут быть интересны новые продукты и услуги, и предлагать их адресно.</p></div>
+      <div><h4>Данные</h4><p>Затронули вопрос, какие сведения о клиентах и заказах можно выгружать и с какой периодичностью они обновляются. Это ещё предстоит уточнить.</p></div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card span6"><h3>Какие события могут указывать на новую потребность</h3><ul><li>рост или резкое изменение потребления ресурсов;</li><li>появление новых проектов, сред или нагрузок;</li><li>использование только части продуктового портфеля;</li><li>приближение продления или пересмотр условий;</li><li>запрос в поддержку, аудит или консультацию;</li><li>изменение состава услуг или ответственных контактов.</li></ul></div>
+    <div class="card span6"><h3>Что стоит уточнить по данным</h3><ul><li>какие поля реально есть в CRM и биллинге;</li><li>можно ли связать потребление с конкретным аккаунтом;</li><li>как часто обновляются данные;</li><li>где фиксируются обращения, проекты и контакты;</li><li>какие процессы продаж уже используют эти сведения.</li></ul><p class="small">Ответы помогут выбрать сценарий для первой проверки.</p></div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="section-head"><div class="num">02 /</div><div><h2>Как это делают другие</h2><p class="lead">Ниже собраны примеры из облачного, телеком- и IT-сервисного бизнеса. Они показывают, как компании используют данные о клиентах, продуктах и инфраструктуре. Результаты приведены по публикациям участников проектов и их технологических партнёров.</p></div></div>
+
+  <article class="case">
+    <div class="case-top"><div><span class="tag">Облачная платформа</span><h3 style="margin-top:12px">IBM Cloud: помочь клиенту выбрать следующий подходящий продукт</h3><p class="muted">В портфеле из более чем 150 продуктов клиенту бывает сложно найти решение для следующей задачи.</p></div><div class="case-results multi"><div class="result"><div class="result-value">+30%</div><div class="result-caption">внедрение продуктов</div></div><div class="result"><div class="result-value">+17%</div><div class="result-caption">оплачиваемое потребление</div></div><div class="result"><div class="result-value">+70%</div><div class="result-caption">выручка за 3-месячный тест</div></div></div></div>
+    <div class="case-body"><div><div class="case-label">Задача</div><p>По данным IBM, пользователям было сложно ориентироваться в широком ассортименте облачных продуктов. Это сдерживало использование платформы и возможности дополнительных продаж.</p><div class="case-label">Подход</div><p>Компания анализировала продуктовые события и использование сервисов, формировала аудитории и показывала подсказки о подходящих продуктах с учётом поведения клиента и уже подключённых решений.</p></div><div><div class="case-label">Что важно для облачного провайдера</div><p>Полезно учитывать и состав услуг, и фактическое использование. Конфигурация или низкая активность могут подсказать тему для консультации и рекомендации.</p><div class="case-label">Опубликованные результаты и оговорка</div><p>В кейсе Twilio Segment указаны рост внедрения продуктов на 30%, оплачиваемого потребления на 17% и выручки на 70% за трёхмесячный тестовый период. Это результат конкретного проекта IBM; публикация не раскрывает всех деталей расчёта.</p><p class="source">Источник: <a href="https://customers.twilio.com/en-us/ibm" target="_blank" rel="noopener">Twilio Segment: IBM customer story</a>.</p></div></div>
+  </article>
+
+  <article class="case">
+    <div class="case-top"><div><span class="tag green">Управляемые услуги / облако</span><h3 style="margin-top:12px">Rackspace: регулярная техническая оценка превращается в новые сервисные проекты</h3><p class="muted">Регулярная оценка облачной инфраструктуры помогает находить задачи для новых сервисных проектов.</p></div><div class="case-results multi"><div class="result"><div class="result-value">59%</div><div class="result-caption">проверенных клиентов перешли в новые проекты услуг</div></div><div class="result"><div class="result-value">2 000+</div><div class="result-caption">рабочих нагрузок оценено за 8 недель</div></div></div></div>
+    <div class="case-body"><div><div class="case-label">Задача</div><p>Ручные архитектурные оценки быстро теряли актуальность, поскольку инфраструктура клиентов постоянно менялась.</p><div class="case-label">Подход</div><p>Вместе с MontyCloud Rackspace автоматизировала ежемесячную оценку рабочих нагрузок по AWS Well-Architected Framework. На её основе готовили рекомендации для аккаунт-команд и клиентов.</p></div><div><div class="case-label">Что важно для облачного провайдера</div><p>Регулярный анализ технических данных помогает выявлять риски и точки улучшения. На этой основе можно предлагать консультации и управляемые сервисы.</p><div class="case-label">Опубликованный результат</div><p>По данным AWS, новые проекты профессиональных услуг появились у 59% обследованных клиентов. Команда также получила более 300 потенциальных клиентов, отобранных алгоритмом, из действующей базы; потребление AWS среди повторно вовлечённых клиентов выросло на 20–25%. Показатели относятся к проекту Rackspace и MontyCloud.</p><p class="source">Источник: <a href="https://aws.amazon.com/solutions/case-studies/rackspace-montycloud/" target="_blank" rel="noopener">AWS: Rackspace &amp; MontyCloud</a>.</p></div></div>
+  </article>
+
+  <article class="case">
+    <div class="case-top"><div><span class="tag">Телеком / несколько продуктов</span><h3 style="margin-top:12px">Telia: предложения в зависимости от набора услуг и этапа жизненного цикла</h3><p class="muted">Следующее предложение зависит от того, какими услугами клиент уже пользуется.</p></div><div class="case-results one"><div class="result"><div class="result-value">3×</div><div class="result-caption">конверсия дополнительных продаж в описанном кейсе</div></div></div></div>
+    <div class="case-body"><div><div class="case-label">Задача</div><p>Данные о клиентах и продуктах хранились в разных системах и брендах. Командам было сложно увидеть полный набор подключённых услуг и этап отношений с клиентом.</p><div class="case-label">Подход</div><p>Telia объединила профильные данные и сведения о жизненном цикле клиента. Для сегментации использовали текущие подписки, действия и даты продления. Среди сценариев были переход на премиальный ТВ-пакет и предложения дополнительных услуг мобильной связи и широкополосного доступа.</p></div><div><div class="case-label">Что важно для облачного провайдера</div><p>Для B2B полезно сопоставлять текущий набор услуг с возможными следующими решениями, учитывая отрасль, размер компании, инфраструктурный сценарий и роли контактных лиц.</p><div class="case-label">Оговорка</div><p>BlueConic сообщает о трёхкратном росте конверсии дополнительных продаж и расширения контракта по сравнению с моделью отдельных кампаний. В отдельном примере Telia Sweden отмечен рост конверсии конкретных кампаний на 40%.</p><p class="source">Источник: <a href="https://www.blueconic.com/customers/case-study-telia" target="_blank" rel="noopener">BlueConic: Telia case study</a>.</p></div></div>
+  </article>
+
+  <article class="case">
+    <div class="case-top"><div><span class="tag green">IT-интегратор / облачный провайдер</span><h3 style="margin-top:12px">CESCOM: расширить предложение действующим клиентам вслед за изменением рынка</h3><p class="muted">Развитие облачного направления опирается на отношения с действующими клиентами.</p></div><div class="case-results multi"><div class="result"><div class="result-value">+74%</div><div class="result-caption">годовая выручка после запуска Azure-направления, по данным кейса</div></div><div class="result"><div class="result-value">+20%</div><div class="result-caption">рост валовой прибыли год к году</div></div></div></div>
+    <div class="case-body"><div><div class="case-label">Задача</div><p>Датский IT-интегратор CESCOM развивал отношения с клиентами среднего бизнеса и расширял предложение за счёт облачных решений и управляемых сервисов.</p><div class="case-label">Подход</div><p>CESCOM добавила Azure-сервисы в портфель. Компания оценивала IT-среду перед миграцией и предлагала управляемый хостинг, резервное копирование и другие сервисы действующим и новым клиентам.</p></div><div><div class="case-label">Что важно для облачного провайдера</div><p>Дополнительные продажи часто вырастают из работы аккаунт-менеджера: оценки текущей среды, обсуждения плана развития и перехода к более комплексному сервису.</p><div class="case-label">Оговорка</div><p>После вступления в партнёрскую программу Microsoft CSP в январе 2016 года CESCOM сообщила о росте годовой выручки на 74% и валовой прибыли на 20% год к году. В публикации эти показатели связаны с развитием Azure-направления и управляемых сервисов в целом.</p><p class="source">Источник: <a href="https://partner.microsoft.com/en-us/case-studies/cescom" target="_blank" rel="noopener">Microsoft Partner: CESCOM case study</a>.</p></div></div>
+  </article>
+
+  <article class="case">
+    <div class="case-top"><div><span class="tag">Облачный провайдер</span><h3 style="margin-top:12px">CompuData: переход на Azure стал трансформацией бизнес-модели провайдера</h3><p class="muted">Переход на Azure помог провайдеру упростить инфраструктуру и расширить набор управляемых сервисов.</p></div><div class="case-results multi"><div class="result"><div class="result-value">+250%</div><div class="result-caption">рост облачной выручки после миграции на Azure</div></div><div class="result"><div class="result-value">+25%</div><div class="result-caption">рост компании год к году</div></div></div></div>
+    <div class="case-body"><div><div class="case-label">Задача</div><p>CompuData обслуживала малые и средние организации, в том числе компании из регулируемых отраслей. Собственную частную облачную инфраструктуру становилось всё сложнее масштабировать.</p><div class="case-label">Подход</div><p>В 2022–2024 годах компания перевела клиентов и приложения на Azure. Ingram Micro участвовала в миграции и помогала развивать портфель услуг для действующей базы.</p></div><div><div class="case-label">Что важно для облачного провайдера</div><p>Рост нагрузки, миграция или смена архитектуры создают повод обсудить комплексное решение. Для этого нужны совместные действия продаж, технических специалистов и сопровождения клиентов.</p><div class="case-label">Оговорка</div><p>Microsoft указывает рост облачной выручки на 250% после миграции и рост бизнеса на 25% год к году. В этом примере результат связан с изменением инфраструктуры и бизнес-модели провайдера.</p><p class="source">Источник: <a href="https://www.microsoft.com/en/customers/story/1739568438610825427-compudata-azure-professional-services-en-united-states" target="_blank" rel="noopener">Microsoft Customer Stories: CompuData</a>.</p></div></div>
+  </article>
+
+  <div class="card">
+    <span class="tag gold">Отраслевая аналитика</span><h3 style="margin-top:12px">McKinsey: B2B-аналитика должна учитывать длинные циклы и неполные данные</h3>
+    <p>В исследовании 2019 года McKinsey отмечает различия B2B-сегментов по размеру клиента, заказам, контрактам и процессу принятия решений. Для крупного корпоративного сегмента приводится цикл сделки в 6–9 месяцев. В примере одного глобального оператора данные B2B обновлялись через 2–8 недель после конца месяца, а B2C, через 3–5 дней.</p>
+    <p><strong>Почему это важно:</strong> не нужно начинать с модели «событие произошло, мгновенно отправили письмо». Во многих B2B-сценариях достаточно регулярно анализировать выгрузку и передавать менеджерам список возможностей. Мгновенная реакция нужна только там, где задержка влияет на результат.</p>
+    <p class="source">Источник: <a href="https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/the-b2b-analytics-playbook-capturing-unrealized-potential-in-telcos" target="_blank" rel="noopener">McKinsey: The B2B analytics playbook</a>.</p>
+  </div>
+</section>
+
+<section id="scenarios">
+  <div class="section-head"><div class="num">03 /</div><div><h2>Какие сценарии можно проверить в облачном бизнесе</h2><p class="lead">Ниже собраны сценарии, которые можно оценить с учётом доступных данных. Для каждого указаны необходимые поля, возможное действие и метрика результата.</p></div></div>
+  <div class="card span12" style="margin-bottom:16px">
+    <h3>1. Новый продукт: кому о нём стоит рассказать?</h3>
+    <div class="steps"><div class="step"><b>01 · ДАННЫЕ</b>Список текущих услуг, отрасль и размер аккаунта, история обращений или проектов.</div><div class="step"><b>02 · ПРАВИЛО</b>Определить профиль компаний, которым продукт решает существующую задачу или закрывает типичный пробел.</div><div class="step"><b>03 · ДЕЙСТВИЕ</b>Передать целевой список аккаунт-менеджерам; при необходимости, адресно сообщить контактам.</div><div class="step"><b>04 · МЕТРИКА</b>Доля квалифицированных возможностей, встречи, пилоты, подключения и дополнительная выручка.</div></div>
+    <p class="small"><strong>Пример:</strong> запускается услуга резервного копирования. Вместо рассылки всей базе сначала проверяем, у каких клиентов есть подходящие инфраструктурные сценарии и нет соответствующей услуги в текущем портфеле.</p>
+  </div>
+  <div class="grid">
+    <div class="card span6"><span class="tag">02 · Развитие аккаунта</span><h3 style="margin-top:12px">Что логично предложить следующим?</h3><p>Сопоставить текущий набор услуг с простой матрицей дополнительных решений. Например, клиент с инфраструктурой без управляемого резервного копирования может стать кандидатом для консультации по резервному копированию.</p><p class="small"><strong>Минимум данных:</strong> идентификатор аккаунта, подключённые продукты, дата подключения, ответственный менеджер.</p><p class="small"><strong>Метрика:</strong> доля аккаунтов с дополнительным продуктом, число расширений, дополнительная валовая прибыль.</p></div>
+    <div class="card span6"><span class="tag">03 · Сигналы потребления</span><h3 style="margin-top:12px">Когда меняется инфраструктурная потребность</h3><p>Резкий рост или устойчивое изменение потребления, появление новых нагрузок либо изменение конфигурации может быть поводом предложить аудит, оптимизацию или следующий уровень сервиса.</p><p class="small"><strong>Минимум данных:</strong> агрегаты потребления по аккаунту и периоду, история изменений, продуктовая категория.</p><p class="small"><strong>Метрика:</strong> число подтверждённых возможностей, конверсия консультаций, расширение потребления или сервисов.</p></div>
+    <div class="card span6"><span class="tag">04 · Сроки и жизненный цикл</span><h3 style="margin-top:12px">Не упустить момент продления или пересмотра</h3><p>До продления собрать картину по услугам, обращениям, использованию и открытым задачам. Менеджер заранее получает контекст для предметного разговора с клиентом.</p><p class="small"><strong>Минимум данных:</strong> дата продления, аккаунт, договор/услуги, обращения и статус отношений.</p><p class="small"><strong>Метрика:</strong> доля продлений вовремя, отток клиентов, расширение контракта, длительность цикла.</p></div>
+    <div class="card span6"><span class="tag">05 · Техническая консультация</span><h3 style="margin-top:12px">Превратить поддержку в развитие отношений</h3><p>Повторяющиеся обращения, запрос на нестандартную конфигурацию или сложный инцидент могут выявлять потребность в аудите, управляемой услуге, обучении или архитектурной консультации. Сначала нужно решить проблему клиента. К разговору о дополнительных услугах можно вернуться позже.</p><p class="small"><strong>Минимум данных:</strong> категория обращения, аккаунт, статус/результат, продукт, повторяемость.</p><p class="small"><strong>Метрика:</strong> повторные обращения, удовлетворённость, консультации и принятые рекомендации.</p></div>
+  </div>
+  <div class="callout"><p><strong>Единица анализа:</strong> в B2B это обычно организация. При подготовке предложения стоит учитывать её услуги, потребление, договоры и историю взаимодействия, даже если общение ведётся с конкретным сотрудником.</p></div>
+</section>
+
+<section id="data">
+  <div class="section-head"><div class="num">04 /</div><div><h2>Какие данные нужны и насколько свежими они должны быть</h2><p class="lead">Не всякая задача требует интеграций в режиме реального времени. Частоту обновления стоит выбирать исходя из скорости бизнес-события и цены задержки.</p></div></div>
+  <div class="matrix-wrap"><table class="matrix">
+    <thead><tr><th>Источник</th><th>Полезные поля</th><th>Что позволяет делать</th></tr></thead>
+    <tbody>
+      <tr><td><strong>CRM</strong></td><td>Аккаунт, отрасль, размер, контакты и роли, менеджер, сделки, этап, причина проигрыша</td><td>Приоритизировать аккаунты, не дублировать работу менеджеров, учитывать контекст сделки</td></tr>
+      <tr><td><strong>Биллинг / учёт услуг</strong></td><td>Подключённые услуги, дата старта, сумма, период, статус, продление</td><td>Видеть продуктовый набор, находить пробелы, готовить разговор о расширении</td></tr>
+      <tr><td><strong>Потребление / инфраструктура</strong></td><td>Показатели процессора, памяти, дисков и сети, динамика, тип нагрузки, число ресурсов</td><td>Выявлять рост, изменения и поводы для технической консультации</td></tr>
+      <tr><td><strong>Поддержка / сервис</strong></td><td>Категория обращения, дата, повторяемость, статус, SLA, результат</td><td>Учитывать качество опыта, находить повторяющиеся проблемы и возможности улучшения</td></tr>
+      <tr><td><strong>Коммуникации / сайт</strong></td><td>Заявки, регистрация на мероприятие, скачивания, согласия и предпочтения</td><td>Дополнять контекст интереса, если трафика и идентификации достаточно</td></tr>
+    </tbody>
+  </table></div>
+  <h3 style="margin-top:28px">Три уровня зрелости: от выгрузки до событий</h3>
+  <div class="grid">
+    <div class="card span4"><span class="tag">Уровень A</span><h3 style="margin-top:12px">Периодическая выгрузка</h3><p>Раз в месяц или квартал выгрузить клиентов и услуги, привести поля к единому виду, построить несколько сегментов, передать список менеджерам.</p><p class="small"><strong>Подходит для:</strong> проверки гипотез и продуктовых запусков.</p></div>
+    <div class="card span4"><span class="tag">Уровень B</span><h3 style="margin-top:12px">Регулярное обновление</h3><p>По расписанию обновлять данные из CRM и биллинга. Сегменты и списки возможностей пересчитываются без ручной сборки каждый раз.</p><p class="small"><strong>Подходит для:</strong> постоянной работы с аккаунтами и продлениями.</p></div>
+    <div class="card span4"><span class="tag">Уровень C</span><h3 style="margin-top:12px">События и сигналы</h3><p>Подключить изменения потребления, обращения или продуктовые события. Реагировать быстрее, если задержка действительно влияет на результат.</p><p class="small"><strong>Подходит для:</strong> критичных триггеров и масштабирования проверенных сценариев.</p></div>
+  </div>
+  <p class="note">Начать можно с доступных данных и подходящей для задачи частоты обновления. Для продуктовых предложений может хватить ежемесячной выгрузки; продления, инциденты и резкие изменения потребления требуют более оперативной информации.</p>
+</section>
+
+<section id="measurement">
+  <div class="section-head"><div class="num">05 /</div><div><h2>Как оценивать эффект, не подменяя его активностью</h2><p class="lead">Количество писем, сегментов и автоматизаций показывает объём работы. Бизнес-эффект оценивают по изменениям в поведении клиентов и результатах продаж.</p></div></div>
+  <div class="metric-band">
+    <div class="metric-box"><strong>Допродажи</strong><span>Доля клиентов, подключивших дополнительный продукт</span></div>
+    <div class="metric-box"><strong>Расширение</strong><span>Дополнительная выручка или валовая прибыль на существующей базе</span></div>
+    <div class="metric-box"><strong>Конверсия</strong><span>Доля предложений, перешедших во встречу, пилот или сделку</span></div>
+  </div>
+  <div class="matrix-wrap"><table class="matrix">
+    <thead><tr><th>Уровень</th><th>Что считать</th><th>Почему это важно</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Охват базы</strong></td><td>Доля аккаунтов с актуальными данными; доля услуг, привязанных к аккаунту</td><td>Показывает, насколько надёжна основа для анализа</td></tr>
+      <tr><td><strong>Качество гипотезы</strong></td><td>Доля найденных возможностей, подтверждённых менеджером</td><td>Проверяет, не выдаёт ли алгоритм случайные совпадения за реальные возможности</td></tr>
+      <tr><td><strong>Коммерческий процесс</strong></td><td>Встречи, пилоты, предложения, сделки, длительность перехода между этапами</td><td>Показывает, помогает ли сценарий продажам</td></tr>
+      <tr><td><strong>Финансовый результат</strong></td><td>Дополнительная выручка и валовая прибыль; стоимость сопровождения</td><td>Позволяет понять, окупается ли процесс</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout"><p><strong>Как оценить вклад сценария.</strong> По возможности сравнивайте тестовую группу с похожей контрольной. Если это невозможно, зафиксируйте исходные показатели, период и правила отбора. Учитывайте и другие факторы сделки: работу менеджера, цену, продукт и партнёрский канал.</p></div>
+</section>
+
+<section id="start">
+  <div class="section-head"><div class="num">06 /</div><div><h2>С чего можно начать: небольшой пилот на 6–8 недель</h2><p class="lead">План проверки одной коммерческой гипотезы на доступных данных.</p></div></div>
+  <div class="steps">
+    <div class="step"><b>НЕДЕЛЯ 1</b><h4>Выбрать одну задачу</h4><p class="small">Например, определить текущих клиентов, которым может быть полезен конкретный новый продукт.</p></div>
+    <div class="step"><b>НЕДЕЛЯ 2</b><h4>Проверить выгрузку</h4><p class="small">Посмотреть поля CRM/биллинга, качество идентификаторов аккаунтов, дубли и актуальность.</p></div>
+    <div class="step"><b>НЕДЕЛИ 3–4</b><h4>Собрать правило</h4><p class="small">Сформировать короткий список целевых аккаунтов и согласовать его с продажами и техническими экспертами.</p></div>
+    <div class="step"><b>НЕДЕЛИ 5–8</b><h4>Проверить результат</h4><p class="small">Передать список менеджерам, провести адресные касания и оценить подтверждённые возможности и сделки.</p></div>
+  </div>
+  <div class="grid">
+    <div class="card span6"><h3>Что должно быть на выходе</h3><ul><li>понятно, какие данные реально доступны;</li><li>есть одно проверенное правило отбора аккаунтов;</li><li>менеджеры оценили релевантность списка;</li><li>измерены встречи, пилоты и коммерческие результаты;</li><li>принято решение: повторить, изменить или остановить сценарий.</li></ul></div>
+    <div class="card span6"><h3>Что лучше отложить</h3><ul><li>собирать все данные компании «на всякий случай»;</li><li>переводить всю базу на массовые рассылки;</li><li>строить сложную модель склонности к покупке без проверенной истории;</li><li>автоматизировать процесс, который ещё не понятен вручную;</li><li>путать список контактов с картиной клиентского аккаунта.</li></ul></div>
+  </div>
+  <div class="callout"><p><strong>Первый эксперимент:</strong> одна выгрузка, один продукт и простое правило отбора. Продажи проверяют список и отмечают реальные возможности. По итогам можно решить, стоит ли повторять эксперимент и расширять сценарий.</p></div>
+</section>
+
+<section id="conclusion">
+  <div class="section-head"><div class="num">07 /</div><div><h2>Главный вывод</h2><p class="lead">В действующей базе облачного провайдера есть потенциал для роста. Его помогают находить данные о подключённых услугах, потреблении, изменениях инфраструктуры и задачах, с которыми клиенты обращаются в поддержку.</p></div></div>
+  <div class="card">
+    <p class="quote">Начните с конкретного управленческого вопроса: какое решение о клиенте или продаже нужно принимать точнее и какие данные для этого доступны?</p>
+    <p style="margin-top:16px">Для одних задач хватит выгрузки и аналитики. Другие потребуют регулярного обновления данных из нескольких систем. Когда несколько сценариев покажут результат, можно оценить необходимость единой клиентской модели и автоматизации.</p>
+  </div>
+</section>
+
+
+<div class="author-card">
+  <div>
+    <span class="eyebrow">ПОДГОТОВЛЕНО ДЛЯ АЙТЕКО.CLOUD</span>
+    <p class="author-lead">Материал подготовлен для команды Айтеко.Cloud по результатам встречи 3 декабря 2026 года.</p>
+  </div>
+  <div class="author-who">
+    <strong>Алексей Белокуров</strong>
+    <span class="role">Менеджер по продажам, Altcraft</span>
+    <div class="author-links">
+      <a href="mailto:alexey.belokurov@altcraft.com">alexey.belokurov@altcraft.com</a>
+      <a href="tel:+79209710221">Моб. +7 (920) 971-02-21</a>
+      <a href="https://t.me/A_Belokurov" target="_blank" rel="noopener">Telegram: @A_Belokurov</a>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>Материал подготовлен на основе открытых публикаций о международных практиках в облачном и B2B-сервисном бизнесе.</p>
+  <p><a href="#top">Вернуться к началу ↑</a></p>
+</footer>
+</main>
+<a class="backtop" href="#top">↑ Наверх</a>
+<script>
+(() => {
+  const links = [...document.querySelectorAll('.nav a')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if (!('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      links.forEach(link => {
+        const active = link.getAttribute('href') === '#' + entry.target.id;
+        link.classList.toggle('active', active);
+        if (active && window.matchMedia('(max-width: 980px)').matches) link.scrollIntoView({block:'nearest',inline:'nearest'});
+      });
+    });
+  }, {rootMargin:'-25% 0px -65% 0px'});
+  sections.forEach(section => observer.observe(section));
+})();
+</script>
+</body>
+</html>
